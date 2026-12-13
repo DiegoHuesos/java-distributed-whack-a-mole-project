@@ -17,8 +17,8 @@ Use PowerShell on a graphical Windows desktop with **JDK 8** on your PATH. Run b
 In the first PowerShell window, clone the repository, compile the sources, and start the server.
 
 ```powershell
-git clone https://github.com/DiegoHuesos/ProyectoAlpha.git
-Set-Location ProyectoAlpha
+git clone https://github.com/DiegoHuesos/java-multiplayer-whack-a-mole-project.git
+Set-Location java-multiplayer-whack-a-mole-project
 javac -version
 $classes = Join-Path $env:TEMP 'proyecto-alpha-classes'
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
@@ -31,7 +31,7 @@ java '-Djava.net.preferIPv4Stack=true' '-Djava.rmi.server.hostname=127.0.0.1' -c
 Wait for the RMI and multicast startup messages and for `TCP esperando...`. In a second PowerShell window, go to the same repository root and start the Swing client. The classpath includes `src` so the client can load its images.
 
 ```powershell
-Set-Location 'C:\path\to\ProyectoAlpha'
+Set-Location 'C:\path\to\java-multiplayer-whack-a-mole-project'
 $classes = Join-Path $env:TEMP 'proyecto-alpha-classes'
 java '-Djava.net.preferIPv4Stack=true' -cp "$classes;src" cliente.GameFrame
 ```
