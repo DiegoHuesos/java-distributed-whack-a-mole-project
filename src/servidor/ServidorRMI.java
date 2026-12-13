@@ -51,17 +51,7 @@ public class ServidorRMI implements Registro{
 
     @Override
     public String getPuntuacion(String name) throws RemoteException {
-
-
-        boolean registrado = game.agregaJugador(name);
-        if (registrado) {
-            System.out.println(name + " registrado correctamente.");
-        } else {
-            System.out.println("Ya hay un " + name + " en la sala");
-        }
-        String puntuacion = Integer.toString(game.obtenPuntuacion(name));
-
-        return puntuacion;
+        return Integer.toString(game.obtenPuntuacion(name));
     }
 
     @Override
