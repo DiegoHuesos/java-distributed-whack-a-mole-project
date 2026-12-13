@@ -11,6 +11,39 @@ The game runs as separate client and server processes. Each client renders its o
 - **TCP (Transmission Control Protocol)** provides a reliable, ordered connection. Each client uses its connection to send hits and receive score responses.
 - **UDP (User Datagram Protocol) multicast** lets the server send a datagram to a group address so clients that join the group can receive it. The server uses it to announce target positions and the winner. UDP does not guarantee delivery or ordering.
 
+```mermaid
+flowchart LR
+    subgraph Client["Client JVM · one per player"]
+        UI["Swing game window"]
+        RMIClient["RMI client"]
+        TCPClient["TCP client"]
+        UDPClient["Multicast listener"]
+
+        UI -->|"Player name"| RMIClient
+        UI -->|"Target clicked"| TCPClient
+        TCPClient -->|"Updated score"| UI
+        UDPClient -->|"Target position or winner"| UI
+    end
+
+    subgraph Server["Server JVM"]
+        Registry["RMI registry · TCP 1099"]
+        Registration["RegistroGame remote object"]
+        TCPServer["Hit handler · TCP 7896"]
+        Multicast["UDP multicast publisher"]
+        Game["Shared game state"]
+
+        Registry -->|"Publishes stub for"| Registration
+        Registration -->|"Registers player and reads score"| Game
+        TCPServer -->|"Checks hits and updates scores"| Game
+        Game -->|"Target position and winner"| Multicast
+    end
+
+    RMIClient -->|"Looks up RegistroGame"| Registry
+    RMIClient <-->|"Register and discover endpoints"| Registration
+    TCPClient <-->|"Hit request and score response"| TCPServer
+    Multicast -->|"239.192.0.1:6868 · one datagram to the group"| UDPClient
+```
+
 ## How the game communicates
 
 | Protocol | Role |
