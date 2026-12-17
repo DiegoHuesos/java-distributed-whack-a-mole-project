@@ -2,6 +2,12 @@
 
 A multiplayer whack-a-mole-style game with a Java Swing client. Diego Hernández Delgado and Jesús García Moreno built it for the Distributed Systems course taught by Dr. Octavio Gutiérrez García at ITAM.
 
+## Screenshots
+
+![Player registration dialog with a name field and a rocket illustration](docs/screenshots/player-registration.png)
+
+![Player 1 with one point and a new Doge target on the game board](docs/screenshots/gameplay.png)
+
 ## Technologies and architecture
 
 The game runs as separate client and server processes. Each client renders its own game window. The server tracks players, target positions, and scores, and shares game events with the clients over the network. The local setup runs both processes on one machine.
